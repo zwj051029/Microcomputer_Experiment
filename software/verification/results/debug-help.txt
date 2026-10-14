@@ -1,0 +1,24 @@
+
+Syntax: TD [options] [program [arguments]]   -x-  = turn option x off
+
+  -c<file>     Use configuration file <file>
+  -do,-dp,-ds  Screen updating: do=Other display, dp=Page flip, ds=Screen swap
+  -h,-?        Display this help screen
+  -i           Allow process id switching
+  -k           Allow keystroke recording
+  -l           Assembler startup
+  -m<#>        Set heap size to # kbytes
+  -p           Use mouse
+  -r           Use remote debugging
+  -rn<L;R>     Debug on a network with local machine L and remote machine R
+  -rp<#>       Set COM # port for remote link
+  -rs<#>       Remote link speed: 1=slowest, 2=slow, 3=medium, 4=fast
+  -sc          No case checking on symbols
+  -sd<dir>     Source file directory <dir>
+  -sm<#>       Set spare symbol memory to # Kbytes (max 256Kb)
+  -vg          Complete graphics screen save
+  -vn          43/50 line display not allowed
+  -vp          Enable EGA/VGA palette save
+  -w           Debug remote Windows program (must use -r as well)
+  -y<#>        Set overlay area size in Kb
+  -ye<#>       Set EMS overlay area size to # 16Kb pages

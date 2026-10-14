@@ -18,6 +18,10 @@
 /tools/installers/
 /tools/bin/
 
+# 本地工具启动产生的临时日志
+/stdout.txt
+/stderr.txt
+
 # 临时文件与编辑器缓存
 ~$*
 *.tmp
