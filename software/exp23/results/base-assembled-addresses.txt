@@ -1,0 +1,21 @@
+0000  B8 ---- R		    MOV AX,DATA
+0003  8E D8			    MOV DS,AX
+0005  B8 ---- R		    MOV AX,STACK
+0008  8E D0			    MOV SS,AX
+000A  BC 0014			    MOV SP,TOP
+000D  BF 000A			    MOV DI,COUNT           ; 外层循环次数
+0010  BB 0000			    MOV BX,0               ; 当前学生的字节偏移
+0013				LOOP1:
+0013  8B 87 0000 R		    MOV AX,GRADE[BX]       ; 读取当前学生成绩
+0017  B9 000A			    MOV CX,COUNT           ; 内层比较全部成绩
+001A  8D 36 0000 R		    LEA SI,GRADE           ; 每次从数组首地址开
+001E  3B 04			    CMP AX,[SI]
+0020  77 04			    JA NO_COUNT            ; 当前成绩较高，不累
+0022  FF 87 0020 R		    INC WORD PTR RANK[BX]  ; 对方成绩大于或等于
+0026  83 C6 02			    ADD SI,2               ; 指向下一个字
+0029  E2 F3			    LOOP NEXT
+002B  83 C3 02			    ADD BX,2               ; 处理下一个学生
+002E  4F			    DEC DI
+002F  75 E2			    JNZ LOOP1
+0031  B8 4C00			    MOV AX,4C00H
+0034  CD 21			    INT 21H

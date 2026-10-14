@@ -1,0 +1,35 @@
+{
+  "method": "手工逐项抄录本次TDEBUG真实截图，非程序导出的内存文件",
+  "screenshot": "reports/screenshots/exp23/05-base-grade-rank-words.jpg",
+  "paused_CS": "48B3",
+  "paused_IP": "0031",
+  "DS": "48AD",
+  "GRADE_offset": "0000",
+  "RANK_offset": "0020",
+  "GRADE_words": [
+    "0088",
+    "0075",
+    "0095",
+    "0063",
+    "0098",
+    "0078",
+    "0087",
+    "0073",
+    "0090",
+    "0060"
+  ],
+  "RANK_words": [
+    "0004",
+    "0007",
+    "0002",
+    "0009",
+    "0001",
+    "0006",
+    "0005",
+    "0008",
+    "0003",
+    "000A"
+  ],
+  "exit_code_observed": 0,
+  "exit_screenshot": "reports/screenshots/exp23/06-base-exit-code-0.jpg"
+}

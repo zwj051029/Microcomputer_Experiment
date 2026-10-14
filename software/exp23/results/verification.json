@@ -1,0 +1,70 @@
+{
+  "environment": {
+    "MASM": "5.00",
+    "LINK": "3.60",
+    "TDEBUG": "3.00",
+    "DOSBox": "0.74-3"
+  },
+  "expected_ranks": [
+    4,
+    7,
+    2,
+    9,
+    1,
+    6,
+    5,
+    8,
+    3,
+    10
+  ],
+  "actual_screen_pairs": [
+    [
+      88,
+      4
+    ],
+    [
+      75,
+      7
+    ],
+    [
+      95,
+      2
+    ],
+    [
+      63,
+      9
+    ],
+    [
+      98,
+      1
+    ],
+    [
+      78,
+      6
+    ],
+    [
+      87,
+      5
+    ],
+    [
+      73,
+      8
+    ],
+    [
+      90,
+      3
+    ],
+    [
+      60,
+      10
+    ]
+  ],
+  "base_memory_matches": true,
+  "display_output_matches": true,
+  "base_exit_code": 0,
+  "display_exit_code": 0,
+  "source_sha256": {
+    "RANK23.ASM": "92f6246365601949f5f5d0adcc6e009ff01ca55b76d8d610d638b9283ec8f443",
+    "SHOW23.ASM": "8013388604c6c811db012343d00cefcc13de6a4e91158b8bec1dd07820eb4ad4"
+  }
+}
