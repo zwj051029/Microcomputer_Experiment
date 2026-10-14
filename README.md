@@ -40,6 +40,7 @@ reports/
 
 ## 常用入口
 
+- [必做题、填空与免做清单（逐页定位）](docs/required-checklist.md)
 - [已整理的讲义照片与页码索引](materials/handouts/microcomputer-2026-10/README.md)
 - [实验范围与免做清单](docs/scope.md)
 - [实验进度](docs/progress.md)
