@@ -1,0 +1,691 @@
+{
+  "environment": {
+    "MASM": "5.00",
+    "LINK": "3.60",
+    "DOSBox": "0.74-3"
+  },
+  "notes": [
+    "这是独立批量核对程序的真实输出，不是 TDEBUG 截图。",
+    "未定义标志位的实测值不能当作所有 CPU 的固定答案。",
+    "未初始化数据在这次运行中呈现的字节不能据此视为确定初值。",
+    "第1.1题按讲义内存条件推导；原8位溢出DIV没有在本核对程序中执行。"
+  ],
+  "data_offsets": {
+    "A1": 0,
+    "A2": 24,
+    "A3": 52
+  },
+  "A3_words": [
+    "0000",
+    "003C",
+    "0018"
+  ],
+  "operators": {
+    "TYPE A1": 1,
+    "TYPE A2": 2,
+    "LENGTH A1": 1,
+    "LENGTH A2": 10,
+    "LENGTH A3": 10,
+    "LENGTH A4": 1,
+    "SIZE A2": 20,
+    "SIZE A3": 10
+  },
+  "instruction_records": [
+    {
+      "case": "ADD_CF0",
+      "AX": "001C",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7203",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "ADC_CF0",
+      "AX": "001C",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7203",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "ADC_CF1",
+      "AX": "001D",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7207",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SUB_CF0",
+      "AX": "00D0",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7A83",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SBB_CF0",
+      "AX": "00D0",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7A83",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SBB_CF1",
+      "AX": "00CF",
+      "BX": "0000",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7A97",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "MUL8",
+      "AX": "0A8C",
+      "BX": "0012",
+      "CX": "00FF",
+      "DX": "0192",
+      "FLAGS": "7A97",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "MUL16",
+      "AX": "C9FC",
+      "BX": "18F2",
+      "CX": "00FF",
+      "DX": "0E2B",
+      "FLAGS": "7A97",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "DIV16_CORRECTED",
+      "AX": "01C7",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A97",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "DAA_ADD",
+      "AX": "009E",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A82",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "DAA",
+      "AX": "0004",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A13",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "AAA_ADD",
+      "AX": "000E",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "AAA",
+      "AX": "0104",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7217",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "DAS_SUB",
+      "AX": "0052",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "DAS",
+      "AX": "0052",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "AAM_MUL",
+      "AX": "003F",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "AAM_1",
+      "AX": "0603",
+      "BX": "0009",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7206",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "AAD",
+      "AX": "0052",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "DIV_AFTER_AAD",
+      "AX": "0210",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7202",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "AAM_2",
+      "AX": "0106",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7206",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHL_AL_56",
+      "AX": "00AC",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A96",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHR_AL_56",
+      "AX": "002B",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7216",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHL_AL_87",
+      "AX": "000E",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A13",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SHR_AL_87",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "00FF",
+      "DX": "0008",
+      "FLAGS": "7A13",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SHIFT_1",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "43F4",
+      "FLAGS": "7A13",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SHIFT_2",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "C3F4",
+      "FLAGS": "7293",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SHIFT_3",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "F0FD",
+      "FLAGS": "7292",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 0,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_4",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "3F48",
+      "FLAGS": "7A16",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_5",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "87D2",
+      "FLAGS": "7297",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "SHIFT_6",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "30FD",
+      "FLAGS": "7296",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_7",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "3F4C",
+      "FLAGS": "7296",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_8",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "3F4E",
+      "FLAGS": "7296",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_9",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "70FD",
+      "FLAGS": "7A96",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "SHIFT_10",
+      "AX": "0043",
+      "BX": "0005",
+      "CX": "0003",
+      "DX": "877D",
+      "FLAGS": "7A96",
+      "observed_flags": {
+        "OF": 1,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "LOOP",
+      "AX": "0004",
+      "BX": "000E",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7256",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 1,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "CMP_1",
+      "AX": "1F52",
+      "BX": "1F52",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7246",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 1,
+        "AF": 0,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "CMP_2",
+      "AX": "FF82",
+      "BX": "007F",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7296",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "CMP_3",
+      "AX": "58BA",
+      "BX": "020E",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7216",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 0,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 0
+      }
+    },
+    {
+      "case": "CMP_4",
+      "AX": "09A0",
+      "BX": "1E97",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7297",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 1,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "CMP_5",
+      "AX": "FF5C",
+      "BX": "FF8B",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7287",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 1,
+        "CF": 1
+      }
+    },
+    {
+      "case": "CMP_6",
+      "AX": "8AEA",
+      "BX": "FC29",
+      "CX": "0000",
+      "DX": "0000",
+      "FLAGS": "7283",
+      "observed_flags": {
+        "OF": 0,
+        "SF": 1,
+        "ZF": 0,
+        "AF": 0,
+        "PF": 0,
+        "CF": 1
+      }
+    }
+  ]
+}
