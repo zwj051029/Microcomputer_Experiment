@@ -1,0 +1,14 @@
+* text=auto
+*.md text eol=lf
+*.ps1 text eol=crlf
+# 汇编源码的编码和换行待课程工具确认，Git 不自动转换换行。
+*.asm -text
+*.ASM -text
+*.pptx binary
+*.ppt binary
+*.docx binary
+*.doc binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

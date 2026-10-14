@@ -1,0 +1,38 @@
+# 本地编译、运行工作区
+/runtime/*
+!/runtime/README.md
+!/runtime/MASM/
+/runtime/MASM/*
+!/runtime/MASM/.gitkeep
+
+# 汇编生成文件与工具可执行文件
+*.[oO][bB][jJ]
+*.[eE][xX][eE]
+*.[cC][oO][mM]
+*.[lL][sS][tT]
+*.[mM][aA][pP]
+*.ilk
+*.pdb
+
+# 本地安装包目录
+/tools/installers/
+/tools/bin/
+
+# 临时文件与编辑器缓存
+~$*
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.idea/
+.vscode/
+
+# 本地凭据与环境变量文件
+.env
+.env.*
+!.env.example
+*.pem
+*.key
